@@ -41,7 +41,7 @@ button,select{cursor:pointer}summary,a{color:#086756}a{font-weight:550;text-unde
 @media(max-width:1000px){
  main{padding:4px 8px max(5px,env(safe-area-inset-bottom));gap:5px}
  h1{font-size:24px}.stats{font-size:12px;gap:3px;margin:2px 3px}
- #total{font-size:13px}.desktop{display:none}.mobile{display:block}
+ #total{font-size:13px}.desktop{display:none}.mobile{display:block} #head .mobile{display:inline}
  #inventory{table-layout:fixed}
  #head th:first-child{width:72px}#head th:nth-child(5){width:94px}
  #head th:nth-child(n+3):not(:nth-child(5)),#body>tr:not(.extra)>td:nth-child(n+3):not(:nth-child(5)){display:none}
@@ -103,7 +103,7 @@ compact.addEventListener('change',()=>{
 });
 for(const r of rows)r.search=norm([r.id,r.artist,r.title,r.cat,...r.editions.map(e=>[e[0],e[1],e[4],e[8]].join(' '))].join(' '));
 $('date').textContent='Discogs snapshot · '+rows[0].date;
-$('head').innerHTML=columns.map(([k,label])=>`<th scope="col" class="${numeric(k)?'num':''}"><button data-key="${k}">${label}</button></th>`).join('');
+$('head').innerHTML=columns.map(([k,label])=>`<th scope="col" class="${numeric(k)?'num':''}"><button data-key="${k}">${label}${k==='artist'?'<span class="mobile"> / Title</span>':''}</button></th>`).join('');
 function compare(a,b){const x=a[key],y=b[key],emptyX=x==null||x==='',emptyY=y==null||y==='';if(emptyX!==emptyY)return emptyX?1:-1;return dir*(numeric(key)?x-y:collator.compare(x,y))||a.id-b.id}
 function refresh(){
  const q=norm($('q').value.trim()),g=applied.group,p=applied.price;
